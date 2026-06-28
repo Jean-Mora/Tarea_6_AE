@@ -52,6 +52,24 @@ class Globalexeption {
         )
         return ResponseEntity.status(404).body(response)
     }
+
+    @ExceptionHandler(NotEnrolledInSubjectException::class)
+    fun handleNotEnrolledInSubject(e: NotEnrolledInSubjectException): ResponseEntity<ExceptionMessage> {
+        val response = ExceptionMessage(
+            message = e.message ?: "El estudiante no está matriculado en la materia",
+            source = "EnrollmentService"
+        )
+        return ResponseEntity.badRequest().body(response)
+    }
+
+    @ExceptionHandler(StudentAlreadyEnrolledException::class)
+    fun handleStudentAlreadyEnrolled(e: StudentAlreadyEnrolledException): ResponseEntity<ExceptionMessage> {
+        val response = ExceptionMessage(
+            message = e.message ?: "El estudiante ya se encuentra matriculado en la materia",
+            source = "EnrollmentService"
+        )
+        return ResponseEntity.badRequest().body(response)
+    }
 }
 
 data class ExceptionMessage(
